@@ -2,6 +2,7 @@
   const example = document.getElementById('example')
   const cw1 = document.getElementById('cw1')
   const cw1_pojedynczy = document.getElementById('cw1_pojedynczy')
+  const cw1_dodaj = document.getElementById('cw1_dodaj')
   const cw2 = document.getElementById('cw2')
   const cw3 = document.getElementById('cw3')
   const answer = document.getElementById('answer')
@@ -67,6 +68,29 @@
         answer.innerHTML = '<p>Błąd podczas pobierania danych</p>';
       });
     })
+
+  cw1_dodaj.addEventListener("click", async function() {
+    answer.innerHTML = '<p><em>Processing...</em></p>';
+    try {
+      const res = await fetch('https://jsonplaceholder.typicode.com/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          title: document.getElementById('title').value,
+          body: document.getElementById('body').value,
+          userId: 1
+        }),
+      });
+      const data = await res.json();
+      console.log(data);
+      answer.innerHTML = `<p>Dodano nowy post o ID = ${data.id}</p>`;
+    } catch (error) {
+      console.error(error);
+      answer.innerHTML = '<p>Błąd podczas dodawania posta.</p>';
+    }
+  });
 
 
   cw2.addEventListener("click", function() {
