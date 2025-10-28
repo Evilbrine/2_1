@@ -4,6 +4,7 @@
   const cw1_pojedynczy = document.getElementById('cw1_pojedynczy')
   const cw1_dodaj = document.getElementById('cw1_dodaj')
   const cw2 = document.getElementById('cw2')
+  const cw2_pojedynczy = document.getElementById('cw2_pojedynczy')
   const cw3 = document.getElementById('cw3')
   const answer = document.getElementById('answer')
 
@@ -118,6 +119,18 @@
       .catch(error => {
         console.error(error);
         answer.innerHTML = '<p>Błąd podczas pobierania danych</p>';
+      });
+  })
+
+  cw2_pojedynczy.addEventListener("click", function() {
+    const postId = document.getElementById('post_id2').value;
+    fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`)
+      .then(response => response.json())
+      .then(post => {
+        console.log(post);
+      })
+      .catch(error => {
+        console.error(error);
       });
   })
 
