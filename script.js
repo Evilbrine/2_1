@@ -19,7 +19,7 @@
   cw1.addEventListener("click", function() {
     answer.innerHTML = '<p><em>Loading...</em></p>';
     const startTime = Date.now();
-    
+
     fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
       .then(posts => {
@@ -28,13 +28,13 @@
         setTimeout(() => {
           let html = '<h1>Lista wszystkich postów</h1>';
           html += '<ul style="list-style:none; padding:0;">';
-  
+
           posts.forEach(post => {
             html += `
               <li style="margin-bottom:10px; padding-bottom:10px;">
-                <strong>${post.id}. ${post.title}</strong><br>
+                <strong style="color:red;">${post.id}. ${post.title}</strong><br>
                 <em>userId: ${post.userId}</em><br>
-                <p>${post.body}</p>
+                <p style="color:green;">${post.body}</p>
               </li>
             `;
           });
@@ -57,9 +57,9 @@
       .then(post => {
         let html = `
           <h2>Post ID: ${post.id}</h2>
-            <strong>${post.title}</strong><br>
+            <strong style="color:red;">${post.title}</strong><br>
             <em>userId: ${post.userId}</em><br>
-            <p>${post.body}</p>
+            <p style="color:green;">${post.body}</p>
         `;
         answer.innerHTML = html;
       })
@@ -67,7 +67,7 @@
         console.error(error);
         answer.innerHTML = '<p>Błąd podczas pobierania danych</p>';
       });
-    })
+  })
 
   cw1_dodaj.addEventListener("click", async function() {
     answer.innerHTML = '<p><em>Processing...</em></p>';
@@ -94,7 +94,31 @@
 
 
   cw2.addEventListener("click", function() {
-    //TODO
+    answer.innerHTML = '<p><em>Loading...</em></p>';
+
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(posts => {
+        let html = '<h1 style="text-align: center;">Lista wszystkich postów</h1>';
+        html += '<table style="width:100%; border-collapse: collapse;">';
+        html += '<thead><tr><th style="text-align: center; padding: 8px; border: 1px solid #ddd;">ID</th><th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Tytuł</th><th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Body</th></tr></thead>';
+        html += '<tbody>';
+
+        posts.forEach(post => {
+          html += '<tr>';
+          html += `<td style="text-align: center; padding: 8px; border: 1px solid #ddd;">${post.id}</td>`;
+          html += `<td style="text-align: center; padding: 8px; border: 1px solid #ddd; color: red;">${post.title}</td>`;
+          html += `<td style="text-align: center; padding: 8px; border: 1px solid #ddd; color: green;">${post.body}</td>`;
+          html += '</tr>';
+        });
+
+        html += '</tbody></table>';
+        answer.innerHTML = html;
+      })
+      .catch(error => {
+        console.error(error);
+        answer.innerHTML = '<p>Błąd podczas pobierania danych</p>';
+      });
   })
 
   cw3.addEventListener("click", function() {
